@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#244B35">
+  <title>AgroGest | Gestão Rural</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Logotipos oficiais do AgroGest */
+    .login-logo-image {
+      display: block;
+      width: min(100%, 340px);
+      height: auto;
+      max-height: 190px;
+      object-fit: contain;
+      margin: 0 auto 18px;
+      border-radius: 14px;
+    }
+    .logo-icon-image {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .sidebar-footer-icon-image {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    @media (max-width: 600px) {
+      .login-logo-image { max-width: 280px; max-height: 150px; }
+    }
+  </style>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- TELA DE LOGIN -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <img src="assets/logo-agrogest-login.png" alt="AgroGest — Gestão Rural" class="login-logo-image">
+      <h1>AgroGest</h1>
+      <p class="login-subtitle">GESTÃO RURAL</p>
+
+      <h2>Acesse sua conta</h2>
+      <p class="login-description">Entre para gerenciar sua propriedade rural.</p>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="loginEmail">E-mail</label>
+          <input type="email" id="loginEmail" placeholder="Seu e-mail" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Senha</label>
+          <input type="password" id="loginPassword" placeholder="Sua senha" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary login-button" id="loginButton">Entrar no AgroGest</button>
+
+        <button type="button" id="forgotPasswordButton" style="border:0;background:transparent;color:#356B49;font-size:12px;font-weight:700;text-decoration:underline;padding:5px;">
+          Esqueci minha senha
+        </button>
+
+        <p id="loginMessage" class="login-message" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- TELA PARA SOLICITAR O E-MAIL DE RECUPERAÇÃO -->
+  <section class="login-screen" id="recoveryScreen" hidden>
+    <div class="login-box">
+      <img src="assets/logo-agrogest-login.png" alt="AgroGest — Gestão Rural" class="login-logo-image">
+      <h1>AgroGest</h1>
+      <p class="login-subtitle">GESTÃO RURAL</p>
+
+      <h2>Recuperar senha</h2>
+      <p class="login-description">Informe o e-mail cadastrado. Enviaremos um link para você criar uma nova senha.</p>
+
+      <form id="recoveryForm" class="login-form">
+        <div class="form-group">
+          <label for="recoveryEmail">E-mail</label>
+          <input type="email" id="recoveryEmail" placeholder="Seu e-mail cadastrado" autocomplete="email" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary login-button" id="recoveryButton">Enviar link de recuperação</button>
+        <button type="button" class="btn btn-light" id="backToLoginButton">Voltar para o login</button>
+        <p id="recoveryMessage" class="login-message" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- TELA PARA CADASTRAR A NOVA SENHA -->
+  <section class="login-screen" id="resetPasswordScreen" hidden>
+    <div class="login-box">
+      <img src="assets/logo-agrogest-login.png" alt="AgroGest — Gestão Rural" class="login-logo-image">
+      <h1>AgroGest</h1>
+      <p class="login-subtitle">GESTÃO RURAL</p>
+
+      <h2>Nova senha</h2>
+      <p class="login-description">Crie uma nova senha para acessar sua conta.</p>
+
+      <form id="resetPasswordForm" class="login-form">
+        <div class="form-group">
+          <label for="newPassword">Nova senha</label>
+          <input type="password" id="newPassword" placeholder="Digite a nova senha" autocomplete="new-password" minlength="6" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirmar nova senha</label>
+          <input type="password" id="confirmPassword" placeholder="Digite novamente a nova senha" autocomplete="new-password" minlength="6" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary login-button" id="resetPasswordButton">Salvar nova senha</button>
+        <button type="button" class="btn btn-light" id="backToLoginFromReset">Voltar para o login</button>
+        <p id="resetPasswordMessage" class="login-message" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- SISTEMA PRINCIPAL -->
+  <div class="app-container" id="appContainer" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="logo-area">
+        <img src="assets/logo-agrogest-redonda.png" alt="AgroGest" class="logo-icon-image">
+        <div><h1>AgroGest</h1><span>GESTÃO RURAL</span></div>
+      </div>
+
+      <div class="menu-label">MENU PRINCIPAL</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Visão geral</button>
+        <button class="nav-item" data-page="custeios"><span>▤</span> Custeios</button>
+        <button class="nav-item" data-page="financeiro"><span>R$</span> Financeiro</button>
+        <button class="nav-item" data-page="socios"><span>♙</span> Sócios</button>
+        <button class="nav-item" data-page="talhoes"><span>♧</span> Talhões</button>
+        <button class="nav-item" data-page="producao"><span>☕</span> Produção</button>
+        <button class="nav-item" data-page="estoque"><span>▣</span> Estoque</button>
+        <button class="nav-item" data-page="atividades"><span>◷</span> Atividades</button>
+        <button class="nav-item" data-page="documentos"><span>▧</span> Documentos</button>
+        <button class="nav-item" data-page="relatorios"><span>▥</span> Relatórios</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <img src="assets/logo-agrogest-redonda.png" alt="AgroGest" class="sidebar-footer-icon-image">
+        <div><strong>AgroGest</strong><small>Gestão da propriedade</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div class="page-title-area">
+          <span class="topbar-label">PAINEL DE CONTROLE</span>
+          <h2 id="pageTitle">Visão geral</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="date-display"><span>◷</span><span id="today"></span></div>
+          <button type="button" class="btn btn-light" id="logoutButton">Sair</button>
+        </div>
+      </header>
+
+      <section class="content" id="content"></section>
+      <footer class="footer">AgroGest © 2026 — Gestão inteligente da propriedade rural.</footer>
+    </main>
+  </div>
+
+  <!-- MODAL DE CADASTRO E EDIÇÃO -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div><span class="modal-subtitle">AGROGEST</span><h2 id="modalTitle">Novo cadastro</h2></div>
+        <button type="button" class="modal-close" id="closeModal">×</button>
+      </div>
+
+      <form id="recordForm">
+        <div class="form-grid" id="formFields"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light" id="cancelModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar registro</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
